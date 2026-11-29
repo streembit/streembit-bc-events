@@ -1,6 +1,6 @@
 {
   "name": "streembit-bc-events",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Streembit Blockchain Events",
   "license": "MIT",
   "repository": {
@@ -49,6 +49,6 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "streembit-bc-types": "1.0.3"
+    "streembit-bc-types": "1.0.5"
   }
 }
