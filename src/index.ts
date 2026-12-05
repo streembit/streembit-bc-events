@@ -3,7 +3,7 @@
 
 import { BlockchainEvents, REQUESTS } from './events';
 import { EventEmitter } from 'events';
-import type { Block, Transaction, SetAttestation } from 'streembit-bc-types';
+import type { Transaction, SetAttestation } from 'streembit-bc-types';
 
 const singleton = Symbol('singleton');
 const singletonEnforcer = Symbol('singletonEnforcer');
@@ -68,7 +68,6 @@ export { EVENTS } from './events';
 export type {
     BlockchainEvents,
     SubmitTransactionPayload,
-    PeerBlockInboundPayload,
     ContractStorageGetPayload,
     ContractCryptoVerifyPayload,
     ContractCryptoHashPayload,
@@ -79,7 +78,6 @@ export type {
     ContractEncodingDecodeDeterministicPayload,
     ContractEncodingEncodeDeterministicPayload,
     ContractTXValidateSigPayload,
-    ContractConfigGetGenesisKeysPayload,
     ContractAddressIsBitcoinAddressPayload,
     ContractAddressOwnsAddressPayload,
     ContractRegistryVerifyANSignaturePayload,
@@ -88,19 +86,8 @@ export type {
     ContractRegistryActiveValidatorKeysPayload,
     ContractRegistryValidatorKeyOfAddressPayload,
     ContractRegistryIsActiveAccountableNodeKeyPayload,
-    ContractAddressOfPublicKeyPayload,
-    GenesisPublicKeyInfo,
-    ContractConfigGetGenesisPublicKeysResponse,
-    ValidatorHeartbeatPayload
+    ContractAddressOfPublicKeyPayload
 } from './events';
-
-export type EventName = keyof BlockchainEvents; // "network:broadcast-tx" | "network:broadcast-block"
-
-export type EventPayloads = {
-    [K in keyof BlockchainEvents]: Parameters<BlockchainEvents[K]>[0];
-};
-
-export type RequestName = (typeof REQUESTS)[keyof typeof REQUESTS];
 
 export const REQUEST_ERROR_REASON = {
     VALIDATION: 'validation',
@@ -126,20 +113,6 @@ export type SetReplyPayload =
  *   Requests[K]["res"] -> response payload type
  */
 export interface Requests {
-    [REQUESTS.GET_BLOCK]: { req: { id: string }; res: Block | null };
-    [REQUESTS.SUBMIT_TX]: { req: { tx: Transaction }; res: { ok: true; id: string } | { ok: false; error: string } };
-    [REQUESTS.GET_BLOCKS_FROM]: {
-        req: {
-            requesterId: string; 
-            startIndex: number;
-            count: number;
-        }; 
-        res: {
-            blocks: Array<{ block: Block; blockCount: number }>;
-            nextStartIndex: number | null;
-        }; 
-    };
-
     [REQUESTS.VALIDATE_SET]: {
         req: { 
             setNumber: number; 
@@ -156,6 +129,5 @@ export type RequestPayloads = { [K in keyof Requests]: Requests[K]["req"] };
 export type ReplyPayloads = { [K in keyof Requests]: Requests[K]["res"] };
 
 export { REQUESTS } from './events';
-export { SUBJECTS } from './events';
 
 

@@ -32,41 +32,39 @@ describe('EventHandler Singleton', () => {
     });
 
     it('should emit and receive events', (t, done) => {
-        const testEvent = 'system:ready' as const;
+        const testEvent = 'tx:submit-transaction' as const;
 
         eventBus.once(testEvent, () => {
             assert.ok(true, 'Event listener should be called');
             done();
         });
 
-        eventBus.emit(testEvent);
+        eventBus.emit(testEvent, { requestId: 'req-1', txJson: '{}' });
     });
 
     it('should pass arguments through emit/on', (t, done) => {
-        const testEvent = 'system:error' as const;
-        const testModule = 'test-module';
-        const testError = new Error('test error');
-        const testFatal = true;
+        const testEvent = 'tx:transaction-response' as const;
+        const testResponse = { requestId: 'req-2', success: false, errors: ['test error'] };
 
-        eventBus.once(testEvent, (module: string, error: Error, fatal: boolean) => {
-            assert.strictEqual(module, testModule, 'Module name should match');
-            assert.strictEqual(error.message, testError.message, 'Error message should match');
-            assert.strictEqual(fatal, testFatal, 'Fatal flag should match');
+        eventBus.once(testEvent, (response) => {
+            assert.strictEqual(response.requestId, testResponse.requestId, 'Request id should match');
+            assert.strictEqual(response.success, testResponse.success, 'Success flag should match');
+            assert.deepStrictEqual(response.errors, testResponse.errors, 'Errors should match');
             done();
         });
 
-        eventBus.emit(testEvent, testModule, testError, testFatal);
+        eventBus.emit(testEvent, testResponse);
     });
 
     it('should allow removing listeners with off', () => {
-        const testEvent = 'system:metric' as const;
-        const listener = (name: string, value: number, labels: Record<string, string>) => {
+        const testEvent = 'tx:submit-transaction' as const;
+        const listener = (request: { requestId: string; txJson: string }) => {
             assert.fail('Listener should not be called after being removed');
         };
 
         eventBus.on(testEvent, listener);
         eventBus.off(testEvent, listener);
-        eventBus.emit(testEvent, 'test-metric', 100, { label: 'value' });
+        eventBus.emit(testEvent, { requestId: 'req-3', txJson: '{}' });
 
         // If we get here without the listener being called, test passes
         assert.ok(true, 'Listener was successfully removed');

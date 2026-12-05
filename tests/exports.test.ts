@@ -4,7 +4,6 @@ import eventBus, {
     EVENTS,
     BlockchainEvents,
     SubmitTransactionPayload,
-    PeerBlockInboundPayload,
     ContractStorageGetPayload,
     ContractCryptoVerifyPayload,
     ContractCryptoHashPayload,
@@ -29,7 +28,7 @@ describe('Module Exports', () => {
     it('should have BlockchainEvents type available (compilation check)', () => {
         // This is a compile-time check - if types aren't exported, this won't compile
         const eventsInterface: Partial<BlockchainEvents> = {
-            'system:ready': () => {},
+            'mempool:transaction': () => {},
         };
 
         assert.ok(eventsInterface, 'BlockchainEvents type should be importable');
@@ -46,19 +45,6 @@ describe('Module Exports', () => {
         assert.strictEqual(payload.txJson, '{"test": "data"}');
     });
 
-    it('should have PeerBlockInboundPayload type available', () => {
-        // Compile-time type check
-        const payload: PeerBlockInboundPayload = {
-            blockPayload: { test: 'data' },
-            advertisedBlockCount: 100,
-            peerId: 'peer-123',
-            timestamp: Date.now()
-        };
-
-        assert.strictEqual(payload.peerId, 'peer-123');
-        assert.strictEqual(payload.advertisedBlockCount, 100);
-    });
-
     it('should have contract service payload types available', () => {
         // Compile-time type checks
         const storagePayload: ContractStorageGetPayload = {
@@ -69,8 +55,8 @@ describe('Module Exports', () => {
         const cryptoPayload: ContractCryptoVerifyPayload = {
             requestId: 'req-2',
             data: 'test-data',
-            signature: 'test-sig',
-            publicKey: 'test-key'
+            signature: ['test-ecdsa-sig', 'test-mldsa-sig'],
+            publicKey: { publickey: ['test-secp256k1-key', 'test-mldsa-key'], scheme: 'secp256k1+ml-dsa-65' }
         };
 
         const hashPayload: ContractCryptoHashPayload = {

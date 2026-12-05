@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import { EVENTS } from '../src/index';
+import { EVENTS, REQUESTS } from '../src/index';
 
 describe('EVENTS Constants', () => {
     it('should export EVENTS object', () => {
@@ -11,36 +11,14 @@ describe('EVENTS Constants', () => {
     it('should contain CLI event constants', () => {
         assert.strictEqual(EVENTS.TRANSACTION_SUBMIT, 'tx:submit-transaction');
         assert.strictEqual(EVENTS.TRANSACTION_RESPONSE, 'tx:transaction-response');
-        assert.strictEqual(EVENTS.TRANSACTION_SUBMIT_VALIDATION_REQUEST, 'tx:submit-validation-request');
-        assert.strictEqual(EVENTS.TRANSACTION_VALIDATION_RESPONSE, 'tx:validation-response');
     });
 
     it('should contain mempool event constants', () => {
         assert.strictEqual(EVENTS.MEMPOOL_TRANSACTION, 'mempool:transaction');
-        assert.strictEqual(EVENTS.MEMPOOL_RETURN, 'mempool:return');
-        assert.strictEqual(EVENTS.TX_REJECTED, 'tx:rejected');
-        assert.strictEqual(EVENTS.TX_REMOVED, 'tx:removed');
-    });
-
-    it('should contain consensus event constants', () => {
-        assert.strictEqual(EVENTS.CONSENSUS_ROLE_CHANGED, 'consensus:role-changed');
-        assert.strictEqual(EVENTS.CONSENSUS_SLOT_TICK, 'consensus:slot-tick');
-        assert.strictEqual(EVENTS.SCHEDULE_CHANGE, 'schedule:change');
     });
 
     it('should contain block event constants', () => {
         assert.strictEqual(EVENTS.BLOCK_FINALIZED, 'block:finalized');
-        assert.strictEqual(EVENTS.NETWORK_BLOCK_RECEIVED, 'network:block-received');
-        assert.strictEqual(EVENTS.BLOCK_PROPAGATE, 'block:propagate');
-        assert.strictEqual(EVENTS.PEER_BLOCK, 'peer:block');
-        assert.strictEqual(EVENTS.BLOCK_REORG, 'block:reorg');
-    });
-
-    it('should contain system event constants', () => {
-        assert.strictEqual(EVENTS.SYSTEM_READY, 'system:ready');
-        assert.strictEqual(EVENTS.SYSTEM_SHUTDOWN, 'system:shutdown');
-        assert.strictEqual(EVENTS.SYSTEM_ERROR, 'system:error');
-        assert.strictEqual(EVENTS.SYSTEM_METRIC, 'system:metric');
     });
 
     it('should contain contract service event constants', () => {
@@ -48,15 +26,18 @@ describe('EVENTS Constants', () => {
         assert.strictEqual(EVENTS.CONTRACT_CRYPTO_VERIFY, 'contract:crypto.verify');
         assert.strictEqual(EVENTS.CONTRACT_CRYPTO_HASH, 'contract:crypto.hash');
         assert.strictEqual(EVENTS.CONTRACT_ACCOUNT_GETBALANCE, 'contract:account.getBalance');
+        assert.strictEqual(EVENTS.CONTRACT_ADDRESS_OWNSADDRESS, 'contract:address.ownsAddress');
+        assert.strictEqual(EVENTS.CONTRACT_ADDRESS_OFPUBLICKEY, 'contract:address.ofPublicKey');
+        assert.strictEqual(EVENTS.CONTRACT_REGISTRY_ISACTIVEACCOUNTABLENODEKEY, 'contract:registry.isActiveAccountableNodeKey');
     });
 
-    it('should contain network event constants', () => {
-        assert.strictEqual(EVENTS.NETWORK_BROADCAST_TX, 'network:broadcast-tx');
-        assert.strictEqual(EVENTS.NETWORK_BROADCAST_BLOCK, 'network:broadcast-block');
-        assert.strictEqual(EVENTS.NETWORK_PEER_CONNECTED, 'network:peer-connected');
-        assert.strictEqual(EVENTS.NETWORK_PEER_DISCONNECTED, 'network:peer-disconnected');
-        assert.strictEqual(EVENTS.NETWORK_SYNC_STARTED, 'network:sync-started');
-        assert.strictEqual(EVENTS.NETWORK_SYNC_COMPLETED, 'network:sync-completed');
+    it('should contain the events the node uses and no others', () => {
+        assert.strictEqual(Object.keys(EVENTS).length, 27);
+        assert.deepStrictEqual(Object.keys(EVENTS).filter(name => !name.startsWith('CONTRACT_')), ['TRANSACTION_SUBMIT', 'TRANSACTION_RESPONSE', 'MEMPOOL_TRANSACTION', 'BLOCK_FINALIZED']);
+    });
+
+    it('should contain the set validation request only', () => {
+        assert.deepStrictEqual(REQUESTS, { VALIDATE_SET: 'set:validate' });
     });
 
     it('should have string values for all constants', () => {
