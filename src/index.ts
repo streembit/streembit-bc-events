@@ -86,7 +86,9 @@ export type {
     ContractRegistryActiveValidatorKeysPayload,
     ContractRegistryValidatorKeyOfAddressPayload,
     ContractRegistryIsActiveAccountableNodeKeyPayload,
-    ContractAddressOfPublicKeyPayload
+    ContractAddressOfPublicKeyPayload,
+    ContractCryptoIsPublicKeyPayload,
+    ContractCryptoPublicKeyStringPayload
 } from './events';
 
 export const REQUEST_ERROR_REASON = {

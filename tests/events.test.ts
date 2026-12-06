@@ -28,11 +28,13 @@ describe('EVENTS Constants', () => {
         assert.strictEqual(EVENTS.CONTRACT_ACCOUNT_GETBALANCE, 'contract:account.getBalance');
         assert.strictEqual(EVENTS.CONTRACT_ADDRESS_OWNSADDRESS, 'contract:address.ownsAddress');
         assert.strictEqual(EVENTS.CONTRACT_ADDRESS_OFPUBLICKEY, 'contract:address.ofPublicKey');
+        assert.strictEqual(EVENTS.CONTRACT_CRYPTO_ISPUBLICKEY, 'contract:crypto.isPublicKey');
+        assert.strictEqual(EVENTS.CONTRACT_CRYPTO_PUBLICKEYSTRING, 'contract:crypto.publicKeyString');
         assert.strictEqual(EVENTS.CONTRACT_REGISTRY_ISACTIVEACCOUNTABLENODEKEY, 'contract:registry.isActiveAccountableNodeKey');
     });
 
     it('should contain the events the node uses and no others', () => {
-        assert.strictEqual(Object.keys(EVENTS).length, 27);
+        assert.strictEqual(Object.keys(EVENTS).length, 29);
         assert.deepStrictEqual(Object.keys(EVENTS).filter(name => !name.startsWith('CONTRACT_')), ['TRANSACTION_SUBMIT', 'TRANSACTION_RESPONSE', 'MEMPOOL_TRANSACTION', 'BLOCK_FINALIZED']);
     });
 

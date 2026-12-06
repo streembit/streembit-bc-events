@@ -30,6 +30,8 @@ export type ContractRegistryActiveValidatorKeysPayload = { requestId: string };
 export type ContractRegistryValidatorKeyOfAddressPayload = { requestId: string; validatorId: string; address: string };
 export type ContractRegistryIsActiveAccountableNodeKeyPayload = { requestId: string; publicKey: SignerPublicKey };
 export type ContractAddressOfPublicKeyPayload = { requestId: string; publicKey: SignerPublicKey };
+export type ContractCryptoIsPublicKeyPayload = { requestId: string; publicKey: SignerPublicKey };
+export type ContractCryptoPublicKeyStringPayload = { requestId: string; publicKey: SignerPublicKey };
 
 
 // Export event names as constants for easy reference
@@ -68,6 +70,8 @@ export const EVENTS = {
     CONTRACT_REGISTRY_VALIDATORKEYOFADDRESS: 'contract:registry.validatorKeyOfAddress',
     CONTRACT_REGISTRY_ISACTIVEACCOUNTABLENODEKEY: 'contract:registry.isActiveAccountableNodeKey',
     CONTRACT_ADDRESS_OFPUBLICKEY: 'contract:address.ofPublicKey',
+    CONTRACT_CRYPTO_ISPUBLICKEY: 'contract:crypto.isPublicKey',
+    CONTRACT_CRYPTO_PUBLICKEYSTRING: 'contract:crypto.publicKeyString',
 } as const;
 
 
@@ -280,6 +284,8 @@ export interface Events {
      * Consumers: Contract engine, answered by the SDK's createUserAddress
      */
     [EVENTS.CONTRACT_ADDRESS_OFPUBLICKEY]: (request: ContractAddressOfPublicKeyPayload) => void;
+    [EVENTS.CONTRACT_CRYPTO_ISPUBLICKEY]: (request: ContractCryptoIsPublicKeyPayload) => void;
+    [EVENTS.CONTRACT_CRYPTO_PUBLICKEYSTRING]: (request: ContractCryptoPublicKeyStringPayload) => void;
 
 }
 
