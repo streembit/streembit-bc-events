@@ -32,6 +32,8 @@ export type ContractRegistryIsActiveAccountableNodeKeyPayload = { requestId: str
 export type ContractAddressOfPublicKeyPayload = { requestId: string; publicKey: SignerPublicKey };
 export type ContractCryptoIsPublicKeyPayload = { requestId: string; publicKey: SignerPublicKey };
 export type ContractCryptoPublicKeyStringPayload = { requestId: string; publicKey: SignerPublicKey };
+export type ContractCryptoPublicKeyOfStringPayload = { requestId: string; publicKeyString: string };
+export type ContractHostCallPayload = { requestId: string; name: string; args: unknown[] };
 
 
 // Export event names as constants for easy reference
@@ -72,6 +74,8 @@ export const EVENTS = {
     CONTRACT_ADDRESS_OFPUBLICKEY: 'contract:address.ofPublicKey',
     CONTRACT_CRYPTO_ISPUBLICKEY: 'contract:crypto.isPublicKey',
     CONTRACT_CRYPTO_PUBLICKEYSTRING: 'contract:crypto.publicKeyString',
+    CONTRACT_CRYPTO_PUBLICKEYOFSTRING: 'contract:crypto.publicKeyOfString',
+    CONTRACT_HOST_CALL: 'contract:host.call',
 } as const;
 
 
@@ -286,6 +290,18 @@ export interface Events {
     [EVENTS.CONTRACT_ADDRESS_OFPUBLICKEY]: (request: ContractAddressOfPublicKeyPayload) => void;
     [EVENTS.CONTRACT_CRYPTO_ISPUBLICKEY]: (request: ContractCryptoIsPublicKeyPayload) => void;
     [EVENTS.CONTRACT_CRYPTO_PUBLICKEYSTRING]: (request: ContractCryptoPublicKeyStringPayload) => void;
+    /**
+     * The public key of its public key string; a string that is cut off, changed or not a public key string fails
+     * Source: Smart contracts (the sandbox's crypto.publicKeyOfString)
+     * Consumers: Contract engine, answered by the SDK's decodePublicKey
+     */
+    [EVENTS.CONTRACT_CRYPTO_PUBLICKEYOFSTRING]: (request: ContractCryptoPublicKeyOfStringPayload) => void;
+    /**
+     * A call of a host function by its name, <module>.<function>, with its arguments in their order
+     * Source: Smart contracts (the sandbox's call)
+     * Consumers: Contract engine, which calls the named function of the named module; an unknown name fails
+     */
+    [EVENTS.CONTRACT_HOST_CALL]: (request: ContractHostCallPayload) => void;
 
 }
 
